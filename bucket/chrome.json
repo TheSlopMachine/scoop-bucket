@@ -1,10 +1,10 @@
 {
-    "version": "158.0.8127.88",
+    "version": "158.0.8127.91",
     "description": "Google Chrome browser distributed as a portable Chrome for Testing archive",
     "homepage": "https://www.google.com/chrome/",
     "license": "Freeware",
-    "url": "https://storage.googleapis.com/chrome-for-testing-public/158.0.8127.88/win64/chrome-win64.zip",
-    "hash": "fda73ca9ffc7f02c5c85165cb472152540a76a7cecd8ec11314ea781e4454109",
+    "url": "https://storage.googleapis.com/chrome-for-testing-public/158.0.8127.91/win64/chrome-win64.zip",
+    "hash": "d23018c987aeb63a4c06694b6df4debe9ffbcd0a2235e6ad2af05a9d4414718b",
     "extract_dir": "chrome-win64",
     "persist": "profile",
     "bin": [
