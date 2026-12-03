@@ -1,10 +1,10 @@
 {
-    "version": "1.100.59",
+    "version": "1.100.62",
     "description": "Privacy-focused Chromium browser with Brave services reduced and profile persistence",
     "homepage": "https://brave.com/",
     "license": "MPL-2.0",
-    "url": "https://github.com/brave/brave-browser/releases/download/v1.100.59/brave-v1.100.59-win32-x64.zip",
-    "hash": "902781a8defb5331a15fdc2bdc062af00302bd90047171e7377d07208830d44e",
+    "url": "https://github.com/brave/brave-browser/releases/download/v1.100.62/brave-v1.100.62-win32-x64.zip",
+    "hash": "5d7502e7497f2daeff4d33acd935ed9bd51aaca183acf95a2e185fde37191114",
     "persist": "profile",
     "bin": [
         [
