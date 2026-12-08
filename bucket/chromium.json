@@ -1,10 +1,10 @@
 {
-    "version": "1764085",
+    "version": "1765018",
     "description": "Open-source Chromium browser snapshot with portable profile persistence",
     "homepage": "https://www.chromium.org/",
     "license": "BSD-3-Clause",
-    "url": "https://commondatastorage.googleapis.com/chromium-browser-snapshots/Win_x64/1764085/chrome-win.zip",
-    "hash": "0fe73530a8d764c01981fbe8c6615fd90c412db13aba798007c2ce6467bfbc5e",
+    "url": "https://commondatastorage.googleapis.com/chromium-browser-snapshots/Win_x64/1765018/chrome-win.zip",
+    "hash": "64263ff50c7609dc048e1f78c9a9a015c794c00e5f924230d0060074bb580c17",
     "extract_dir": "chrome-win",
     "persist": "profile",
     "bin": [
