@@ -1,12 +1,12 @@
 {
-    "version": "142.0.6098.9",
+    "version": "142.0.6098.32",
     "description": "Opera web browser with portable profile persistence and reduced promotional UI",
     "homepage": "https://www.opera.com/",
     "license": "Freeware",
     "architecture": {
         "64bit": {
-            "url": "https://get.geo.opera.com/pub/opera/desktop/142.0.6098.9/win/Opera_142.0.6098.9_Setup_x64.exe",
-            "hash": "33823e26f6a44bb94090def3254a9ea6efc0d3301ad701d7517a639478305699"
+            "url": "https://get.geo.opera.com/pub/opera/desktop/142.0.6098.32/win/Opera_142.0.6098.32_Setup_x64.exe",
+            "hash": "500d0354ead1cb97a4c55c0f9a3fc4d241e75dab0cc78c660fc912723aa281cf"
         }
     },
     "installer": {
