@@ -1,12 +1,12 @@
 {
-    "version": "142.0.6098.35",
+    "version": "142.0.6098.36",
     "description": "Opera GX gaming web browser with portable profile persistence",
     "homepage": "https://www.opera.com/gx",
     "license": "Freeware",
     "architecture": {
         "64bit": {
-            "url": "https://get.opera.com/pub/opera_gx/142.0.6098.35/win/Opera_GX_142.0.6098.35_Setup_x64.exe",
-            "hash": "2314728d9e618180aee12e9bb509c6775fb38a66a4a382c74ffa609c8678a89e"
+            "url": "https://get.opera.com/pub/opera_gx/142.0.6098.36/win/Opera_GX_142.0.6098.36_Setup_x64.exe",
+            "hash": "a16531df838ecf3390b5f6d470dafd0a9491d20e8f975a4578217fd07eaf1945"
         }
     },
     "installer": {
