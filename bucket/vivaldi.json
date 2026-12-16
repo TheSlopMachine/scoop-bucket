@@ -1,10 +1,10 @@
 {
-    "version": "8.3.4191.57",
+    "version": "8.3.4191.59",
     "description": "Customizable Chromium-based web browser with portable profile persistence",
     "homepage": "https://vivaldi.com/",
     "license": "Freeware",
-    "url": "https://downloads.vivaldi.com/stable/Vivaldi.8.3.4191.57.x64.exe#/dl.7z",
-    "hash": "9a224cb8c98c86e4e4281faa2c00fa554bbb526c88b5691dc1ae6933342b7ee5",
+    "url": "https://downloads.vivaldi.com/stable/Vivaldi.8.3.4191.59.x64.exe#/dl.7z",
+    "hash": "f802f00bc8d30ecf16affd01c2efd17079b925b88d1f85621d41b8568ffe14cf",
     "installer": {
         "script": [
             "Expand-7zipArchive \"$dir\\vivaldi.7z\" -DestinationPath \"$dir\\Application\" -ExtractDir 'Vivaldi-bin' -Removal",
