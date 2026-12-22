@@ -1,10 +1,10 @@
 {
-    "version": "2.0.0",
+    "version": "2.0.1",
     "description": "Free and open-source PDF editor for Windows with a built-in PDF 2.0 engine",
     "homepage": "https://github.com/SteveTheKiller/KillerPDF",
     "license": "GPL-3.0-only",
-    "url": "https://github.com/SteveTheKiller/KillerPDF/releases/download/v2.0.0/KillerPDF-Portable.exe",
-    "hash": "a86200b1a44fd6be94a22b2c5269624781fccbcc88cda43d020ad11d9cfe0c8d",
+    "url": "https://github.com/SteveTheKiller/KillerPDF/releases/download/v2.0.1/KillerPDF-Portable.exe",
+    "hash": "61f01530009e8d27d4ed8c5d743805a7886724fdeb7c346b6f4a696ca290f7a7",
     "pre_install": [
         "# Portable build keeps its data next to the exe; make sure the directory exists so Scoop can persist it",
         "New-Item \"$dir\\KillerPDF-Data\" -ItemType Directory -Force | Out-Null"
