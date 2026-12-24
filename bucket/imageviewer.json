@@ -1,22 +1,22 @@
 {
-    "version": "1.9.3",
+    "version": "1.9.4",
     "description": "Simple, cross-platform Qt-based image viewer inspired by GPicView. Supports RAW, HEIF/AVIF, JPEG XL, EXR and many other formats",
     "homepage": "https://github.com/AlienCowEatCake/ImageViewer",
     "license": "GPL-3.0-or-later",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/AlienCowEatCake/ImageViewer/releases/download/v1.9.3/ImageViewer_qt6_msvc2026_x64.zip",
-            "hash": "acc43035348b328151629cb58820229742604642aaca4296b1a771e6a9563506",
+            "url": "https://github.com/AlienCowEatCake/ImageViewer/releases/download/v1.9.4/ImageViewer_qt6_msvc2026_x64.zip",
+            "hash": "c4755c502ce1dbd3e798b74f63dbcf0c39d78da6aeaeb172ea7a5796e9098b73",
             "extract_dir": "ImageViewer_qt6_msvc2026_x64"
         },
         "arm64": {
-            "url": "https://github.com/AlienCowEatCake/ImageViewer/releases/download/v1.9.3/ImageViewer_qt6_msvc2026_arm64.zip",
-            "hash": "3878b67f57f5900f081ab7000092f460659ec3c33409b80198713da6b7ae72ff",
+            "url": "https://github.com/AlienCowEatCake/ImageViewer/releases/download/v1.9.4/ImageViewer_qt6_msvc2026_arm64.zip",
+            "hash": "fe3b1c349cbb757b3b36f1f9cb744cae3536e45cc3cd26d356b4d7a58a1ab389",
             "extract_dir": "ImageViewer_qt6_msvc2026_arm64"
         },
         "32bit": {
-            "url": "https://github.com/AlienCowEatCake/ImageViewer/releases/download/v1.9.3/ImageViewer_qt5.15_msvc2022_x86.zip",
-            "hash": "32d22e74ccc51d32c9453e5bb409c291b1b4fad01f3e739a4d080fb1f2bfe6a6",
+            "url": "https://github.com/AlienCowEatCake/ImageViewer/releases/download/v1.9.4/ImageViewer_qt5.15_msvc2022_x86.zip",
+            "hash": "4fa64ac46336f0ea9278adefadebb79eeb873e86e8f515d6e51f26dac9d0cff4",
             "extract_dir": "ImageViewer_qt5.15_msvc2022_x86"
         }
     },
