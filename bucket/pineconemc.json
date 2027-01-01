@@ -3,6 +3,13 @@
     "description": "PineconeMC (formerly ElyPrismLauncher): a Prism Launcher fork with integrated Ely.by account support",
     "homepage": "https://pineconemc.ru",
     "license": "GPL-3.0-only",
+    "notes": [
+        "PineconeMC 12.0.0 is the final release; upstream has discontinued the project.",
+        "Consider switching to Freesm Launcher: scoop install freesmlauncher"
+    ],
+    "suggest": {
+        "Microsoft Visual C++ Redistributables": "extras/vcredist2022"
+    },
     "architecture": {
         "64bit": {
             "url": "https://github.com/ElyPrismLauncher/Launcher/releases/download/12.0.0/PineconeMC-Windows-MSVC-Portable-12.0.0.zip",
@@ -14,31 +21,46 @@
         }
     },
     "pre_install": [
-        "# Portable build keeps its data next to the exe; make sure the single-file data exists so Scoop can persist it",
-        "foreach ($f in 'accounts.json', 'prismlauncher.cfg') {",
-        "    if (!(Test-Path \"$persist_dir\\$f\")) { New-Item \"$dir\\$f\" -ItemType File | Out-Null }",
-        "}"
+        "# Hardlinks break when Qt's QSaveFile atomically replaces files; copy in pre_install/pre_uninstall instead.",
+        "# Do not pre-create an empty pineconemc.cfg so fallback migration from elyprismlauncher.cfg still works.",
+        "foreach ($f in 'accounts.json', 'metacache', 'pineconemc.cfg') {",
+        "    if (Test-Path \"$persist_dir\\$f\") { Copy-Item \"$persist_dir\\$f\" \"$dir\\$f\" -Force }",
+        "}",
+        "Remove-Item -Path \"$dir\\pineconemc_updater.exe\" -Force -ErrorAction Ignore"
     ],
     "shortcuts": [
         [
-            "elyprismlauncher.exe",
+            "pineconemc.exe",
             "PineconeMC"
         ]
     ],
     "bin": [
         [
-            "elyprismlauncher.exe",
+            "pineconemc.exe",
             "pineconemc"
         ]
     ],
     "persist": [
-        "instances",
+        "assets",
+        "cache",
+        "catpacks",
         "icons",
+        "iconthemes",
+        "instances",
+        "instance-template",
         "java",
+        "libraries",
+        "logs",
         "meta",
+        "mods",
+        "skins",
         "themes",
-        "accounts.json",
-        "prismlauncher.cfg"
+        "translations"
+    ],
+    "pre_uninstall": [
+        "foreach ($f in 'accounts.json', 'metacache', 'pineconemc.cfg') {",
+        "    if (Test-Path \"$dir\\$f\") { Copy-Item \"$dir\\$f\" \"$persist_dir\\$f\" -Force }",
+        "}"
     ],
     "checkver": {
         "github": "https://github.com/ElyPrismLauncher/Launcher"
