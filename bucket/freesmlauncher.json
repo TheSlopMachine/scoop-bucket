@@ -1,0 +1,74 @@
+{
+    "version": "3.1.0",
+    "description": "Prism Launcher fork supporting offline and Ely.by accounts (successor to PineconeMC)",
+    "homepage": "https://freesmlauncher.org",
+    "license": "GPL-3.0-only",
+    "suggest": {
+        "Microsoft Visual C++ Redistributables": "extras/vcredist2022"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/FreesmTeam/FreesmLauncher/releases/download/3.1.0/FreesmLauncher-Windows-MSVC-Portable-3.1.0.zip",
+            "hash": "52160d5ce4602caa683bddeac14a308ac447b151d6f8546382750ed19bba972e"
+        },
+        "arm64": {
+            "url": "https://github.com/FreesmTeam/FreesmLauncher/releases/download/3.1.0/FreesmLauncher-Windows-MSVC-arm64-Portable-3.1.0.zip",
+            "hash": "a920c63f27541b42ebb40f9574a87f97af7a3cdd4e02a2fbea07d2462321fcb1"
+        }
+    },
+    "pre_install": [
+        "# Hardlinks break when Qt's QSaveFile atomically replaces files; copy in pre_install/pre_uninstall instead.",
+        "# Do not pre-create an empty freesmlauncher.cfg so built-in migration from elyprismlauncher.cfg still works.",
+        "foreach ($f in 'accounts.json', 'metacache', 'freesmlauncher.cfg') {",
+        "    if (Test-Path \"$persist_dir\\$f\") { Copy-Item \"$persist_dir\\$f\" \"$dir\\$f\" -Force }",
+        "}",
+        "Remove-Item -Path \"$dir\\freesmlauncher_updater.exe\" -Force -ErrorAction Ignore"
+    ],
+    "shortcuts": [
+        [
+            "freesmlauncher.exe",
+            "Freesm Launcher"
+        ]
+    ],
+    "bin": [
+        [
+            "freesmlauncher.exe",
+            "freesmlauncher"
+        ]
+    ],
+    "persist": [
+        "assets",
+        "cache",
+        "catpacks",
+        "icons",
+        "iconthemes",
+        "instances",
+        "instance-template",
+        "java",
+        "libraries",
+        "logs",
+        "meta",
+        "mods",
+        "skins",
+        "themes",
+        "translations"
+    ],
+    "pre_uninstall": [
+        "foreach ($f in 'accounts.json', 'metacache', 'freesmlauncher.cfg') {",
+        "    if (Test-Path \"$dir\\$f\") { Copy-Item \"$dir\\$f\" \"$persist_dir\\$f\" -Force }",
+        "}"
+    ],
+    "checkver": {
+        "github": "https://github.com/FreesmTeam/FreesmLauncher"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/FreesmTeam/FreesmLauncher/releases/download/$version/FreesmLauncher-Windows-MSVC-Portable-$version.zip"
+            },
+            "arm64": {
+                "url": "https://github.com/FreesmTeam/FreesmLauncher/releases/download/$version/FreesmLauncher-Windows-MSVC-arm64-Portable-$version.zip"
+            }
+        }
+    }
+}
