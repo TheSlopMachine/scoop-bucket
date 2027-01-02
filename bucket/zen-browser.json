@@ -28,7 +28,9 @@
         "if ($target -and $profileHelper) { & $profileHelper.FullName -ProfilePath (Join-Path $persist_dir 'profile') -AppDir $target.DirectoryName }",
         "$helper = Get-ChildItem -LiteralPath $bucketsdir -Filter 'New-AppUserModelShortcut.ps1' -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1",
         "if ($target -and $helper) { & $helper.FullName -DiscoverAppUserModelId -TargetPath $target.FullName -ShortcutPath (Join-Path ([Environment]::GetFolderPath('StartMenu')) 'Programs\\Scoop Apps\\Zen Browser.lnk') -Arguments ('-profile \"' + (Join-Path $persist_dir 'profile') + '\"') -WorkingDirectory $target.DirectoryName }",
-        "if ($profileHelper) { & $profileHelper.FullName -ProfilePath (Join-Path $persist_dir 'profile') -CleanShortcuts }"
+        "if ($profileHelper) { & $profileHelper.FullName -ProfilePath (Join-Path $persist_dir 'profile') -CleanShortcuts }",
+        "$regHelper = if ($bucket) { Join-Path $bucketsdir \"$bucket\\scripts\\Register-Browser.ps1\" }; if (-not $regHelper -or -not (Test-Path -LiteralPath $regHelper -PathType Leaf)) { $regMatch = Get-ChildItem -LiteralPath $bucketsdir -Filter 'Register-Browser.ps1' -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1; $regHelper = if ($regMatch) { $regMatch.FullName } else { $null } }",
+        "if ($regHelper) { $regManifest = if ($bucket) { Join-Path $bucketsdir \"$bucket\\bucket\\zen-browser.json\" } else { '' }; if ($regManifest -and (Test-Path -LiteralPath $regManifest -PathType Leaf)) { & $regHelper -AppId 'zen-browser' -AppDir $dir -PersistDir $persist_dir -ManifestPath $regManifest } elseif ($manifest) { & $regHelper -AppId 'zen-browser' -AppDir $dir -PersistDir $persist_dir -Manifest $manifest } }"
     ],
     "post_uninstall": [
         "Remove-Item -LiteralPath (Join-Path ([Environment]::GetFolderPath('StartMenu')) 'Programs\\Scoop Apps\\Zen Browser.lnk') -Force -ErrorAction SilentlyContinue",
@@ -37,7 +39,9 @@
         "Remove-Item -LiteralPath (Join-Path ([Environment]::GetFolderPath('StartMenu')) 'Programs\\Zen Private Browsing.lnk') -Force -ErrorAction SilentlyContinue",
         "Remove-Item -LiteralPath (Join-Path ([Environment]::GetFolderPath('StartMenu')) 'Programs\\Zen Browser Private Browsing.lnk') -Force -ErrorAction SilentlyContinue",
         "Remove-Item -LiteralPath (Join-Path ([Environment]::GetFolderPath('StartMenu')) 'Programs\\Scoop Apps\\Zen Profile Manager.lnk') -Force -ErrorAction SilentlyContinue",
-        "Remove-Item -LiteralPath (Join-Path ([Environment]::GetFolderPath('StartMenu')) 'Programs\\Scoop Apps\\Zen Browser Profile Manager.lnk') -Force -ErrorAction SilentlyContinue"
+        "Remove-Item -LiteralPath (Join-Path ([Environment]::GetFolderPath('StartMenu')) 'Programs\\Scoop Apps\\Zen Browser Profile Manager.lnk') -Force -ErrorAction SilentlyContinue",
+        "$regHelper = if ($bucket) { Join-Path $bucketsdir \"$bucket\\scripts\\Register-Browser.ps1\" }; if (-not $regHelper -or -not (Test-Path -LiteralPath $regHelper -PathType Leaf)) { $regMatch = Get-ChildItem -LiteralPath $bucketsdir -Filter 'Register-Browser.ps1' -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1; $regHelper = if ($regMatch) { $regMatch.FullName } else { $null } }",
+        "if ($regHelper) { & $regHelper -Unregister -AppId 'zen-browser' -SkipIfAppDirExists $dir }"
     ],
     "checkver": {
         "url": "https://github.com/zen-browser/desktop/tags",

@@ -35,3 +35,26 @@ scoop install <app>
 | `zen-browser` | Privacy-focused Firefox-based web browser with vertical tabs and portable profile persistence | [zen-browser/desktop](https://github.com/zen-browser/desktop) |
 
 Apps update automatically when their upstream projects publish new releases.
+
+## Default browser registration
+
+Browsers installed from this bucket automatically register themselves per-user (`HKCU`, no administrator rights required) as `<Name> (Scoop)` entries on `scoop install` and unregister on `scoop uninstall`. Each registration points to Scoop's `current` executable path and includes the browser's persisted `$persist_dir\profile` flags, so links and files opened through Windows use your Scoop profile instead of a bare browser EXE.
+
+To register already-installed browsers or manage registrations manually:
+
+```powershell
+# Register all supported browsers currently installed in Scoop
+.\scripts\Register-Browser.ps1 -All
+
+# Register or unregister a single browser
+.\scripts\Register-Browser.ps1 -AppId chromium
+.\scripts\Register-Browser.ps1 -Unregister -AppId chromium
+
+# Remove all Scoop browser registrations
+.\scripts\Register-Browser.ps1 -Unregister -All
+
+# Show install status, registration status, and registered open commands
+.\scripts\Register-Browser.ps1 -List
+```
+
+Windows 10/11 protects `UserChoice` with a hash, so registration never changes your active default browser automatically. Pick the `<Name> (Scoop)` entry in **Settings → Apps → Default apps** (avoid using each browser's built-in "Set as default" button, which registers the plain EXE without the Scoop profile flags).
